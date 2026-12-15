@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { isAdmin, publicRead } from '@/lib/access'
 
 export const Customers: CollectionConfig = {
     slug: 'customers',
@@ -32,15 +33,17 @@ export const Customers: CollectionConfig = {
     },
     access: {
         read: ({ req: { user } }) => {
-            // Customer nijer data porte parbe, admin shobar
-            if (user) return true
+            if (user?.collection === 'users') return true
+            if (user?.collection === 'customers') return { id: { equals: user.id } }
             return false
         },
-        create: () => true, // sign up shobai korte parbe
-        update: ({ req: { user }, id }) => {
-            if (!user) return false
-            return user.id === id
+        create: () => true, // registration
+        update: ({ req: { user } }) => {
+            if (user?.collection === 'users') return true
+            if (user?.collection === 'customers') return { id: { equals: user.id } }
+            return false
         },
+        delete: isAdmin,
     },
     fields: [
         {

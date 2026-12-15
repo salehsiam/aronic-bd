@@ -1,8 +1,15 @@
 import type { CollectionConfig } from 'payload'
+import { isAdmin, publicRead } from '@/lib/access'
 
 export const Users: CollectionConfig = {
   slug: 'users',
   auth: true,
+  access: {
+    read: isAdmin,
+    create: isAdmin,
+    update: isAdmin,
+    delete: isAdmin,
+  },
   admin: {
     useAsTitle: 'email',
   },

@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { isAdmin, publicRead } from '@/lib/access'
 
 export const NewsletterSubscribers: CollectionConfig = {
     slug: 'newsletter-subscribers',
@@ -7,8 +8,10 @@ export const NewsletterSubscribers: CollectionConfig = {
         defaultColumns: ['email', 'createdAt'],
     },
     access: {
-        read: ({ req: { user } }) => Boolean(user), // shudhu admin dekhte parbe
-        create: () => true, // sobai subscribe korte parbe
+        read: isAdmin,       // aage je kono logged-in user shob email dekhte parto
+        create: () => true,  // shobai subscribe korte parbe
+        update: isAdmin,
+        delete: isAdmin,
     },
     fields: [
         {

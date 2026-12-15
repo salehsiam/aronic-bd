@@ -116,7 +116,7 @@ export default function CartPage() {
           </p>
           <h1 className="font-display text-4xl text-ink">Your Cart</h1>
           {checking && (
-            <p className="font-body text-xs text-ink/40 mt-2">Checking the latest prices...</p>
+            <p className="font-body text-xs text-ink/40 mt-2">Loading...</p>
           )}
         </div>
 

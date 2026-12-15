@@ -108,7 +108,7 @@ export default function CheckoutPage() {
   if (syncing) {
     return (
       <div className="min-h-[70vh] flex items-center justify-center bg-cotton px-6">
-        <p className="font-body text-sm text-ink/50">Checking the latest prices...</p>
+        <p className="font-body text-sm text-ink/50">Checkout Loading...</p>
       </div>
     )
   }
@@ -290,8 +290,8 @@ export default function CheckoutPage() {
                   type="button"
                   onClick={() => setLocation('dhaka')}
                   className={`flex-1 border px-4 py-3 text-sm font-body text-left transition-colors ${location === 'dhaka'
-                      ? 'border-indigo bg-indigo/5 text-ink'
-                      : 'border-ink/20 text-ink/60'
+                    ? 'border-indigo bg-indigo/5 text-ink'
+                    : 'border-ink/20 text-ink/60'
                     }`}
                 >
                   <span className="block font-medium">Inside Dhaka</span>
@@ -301,8 +301,8 @@ export default function CheckoutPage() {
                   type="button"
                   onClick={() => setLocation('outside')}
                   className={`flex-1 border px-4 py-3 text-sm font-body text-left transition-colors ${location === 'outside'
-                      ? 'border-indigo bg-indigo/5 text-ink'
-                      : 'border-ink/20 text-ink/60'
+                    ? 'border-indigo bg-indigo/5 text-ink'
+                    : 'border-ink/20 text-ink/60'
                     }`}
                 >
                   <span className="block font-medium">Outside Dhaka</span>

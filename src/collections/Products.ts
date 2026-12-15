@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { isAdmin, publicRead } from '@/lib/access'
 
 export const Products: CollectionConfig = {
   slug: 'products',
@@ -7,16 +8,27 @@ export const Products: CollectionConfig = {
     defaultColumns: ['name', 'category', 'price', 'stock', 'isActive'],
   },
   access: {
-    read: () => true, // sobai dekhte parbe (public shop page)
+    read: publicRead,
+    create: isAdmin,
+    update: isAdmin,
+    delete: isAdmin,
   },
   hooks: {
     beforeChange: [
-      ({ data }) => {
-        if (data?.discountPercent && data.discountPercent > 0 && data?.price) {
-          const calculated = data.price - (data.price * data.discountPercent) / 100
-          data.salePrice = Math.round(calculated)
-        } else if (!data?.discountPercent) {
-          // Discount percent khali/0 hole salePrice o clear hoye jabe
+      ({ data, originalDoc, operation }) => {
+        // Shudhu dam ba discount bodlale salePrice abar hisab hobe.
+        // Stock kombar shomoy (partial update) discount muche jabe na.
+        const touchesPricing =
+          operation === 'create' || 'price' in data || 'discountPercent' in data
+        if (!touchesPricing) return data
+
+        const price = data.price ?? originalDoc?.price
+        const discount =
+          'discountPercent' in data ? data.discountPercent : originalDoc?.discountPercent
+
+        if (price && discount && discount > 0) {
+          data.salePrice = Math.round(price - (price * discount) / 100)
+        } else {
           data.salePrice = null
         }
         return data

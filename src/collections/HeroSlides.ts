@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { isAdmin, publicRead } from '@/lib/access'
 
 export const HeroSlides: CollectionConfig = {
     slug: 'hero-slides',
@@ -7,7 +8,10 @@ export const HeroSlides: CollectionConfig = {
         defaultColumns: ['headline', 'order', 'isActive'],
     },
     access: {
-        read: () => true,
+        read: publicRead,
+        create: isAdmin,
+        update: isAdmin,
+        delete: isAdmin,
     },
     fields: [
         {

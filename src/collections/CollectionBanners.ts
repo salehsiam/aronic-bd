@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { isAdmin, publicRead } from '@/lib/access'
 
 export const CollectionBanners: CollectionConfig = {
     slug: 'collection-banners',
@@ -7,7 +8,10 @@ export const CollectionBanners: CollectionConfig = {
         defaultColumns: ['title', 'order', 'isActive'],
     },
     access: {
-        read: () => true,
+        read: publicRead,
+        create: isAdmin,
+        update: isAdmin,
+        delete: isAdmin,
     },
     fields: [
         {
@@ -45,24 +49,24 @@ export const CollectionBanners: CollectionConfig = {
             },
         },
         {
-  name: 'category',
-  type: 'relationship',
-  relationTo: 'categories',
-  required: true,
-  admin: {
-    description: 'Ei category theke product niche dekhabe',
-  },
-},
-{
-  name: 'productCount',
-  type: 'number',
-  defaultValue: 8,
-  min: 2,
-  max: 12,
-  admin: {
-    description: 'Koyta product dekhabe (default 8)',
-  },
-},
+            name: 'category',
+            type: 'relationship',
+            relationTo: 'categories',
+            required: true,
+            admin: {
+                description: 'Ei category theke product niche dekhabe',
+            },
+        },
+        {
+            name: 'productCount',
+            type: 'number',
+            defaultValue: 8,
+            min: 2,
+            max: 12,
+            admin: {
+                description: 'Koyta product dekhabe (default 8)',
+            },
+        },
         {
             name: 'order',
             type: 'number',

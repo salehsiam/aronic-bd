@@ -1,10 +1,17 @@
 import type { CollectionConfig } from 'payload'
+import { isAdmin, publicRead } from '@/lib/access'
 
 export const Gallery: CollectionConfig = {
   slug: 'gallery',
   admin: {
     useAsTitle: 'title',
     defaultColumns: ['title', 'category', 'date', 'isPublished'],
+  },
+  access: {
+    read: publicRead,
+    create: isAdmin,
+    update: isAdmin,
+    delete: isAdmin,
   },
   fields: [
     {
