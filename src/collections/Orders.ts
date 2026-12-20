@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { APIError } from 'payload'
 import { DELIVERY_CHARGES, type DeliveryArea } from '@/lib/shipping'
+import { sendCapiPurchase } from '@/lib/metaCapi'
 
 const PAYMENT_LABELS: Record<string, string> = {
   cod: 'Cash on Delivery',
@@ -240,6 +241,10 @@ ${itemsList}
           }
         } catch (telegramError) {
           console.error('Telegram notification failed:', telegramError)
+        }
+        // Meta Conversions API (admin panel theke banano order e ad attribution nai, tai skip)
+        if (req.user?.collection !== 'users') {
+          await sendCapiPurchase(doc, req)
         }
 
         return doc

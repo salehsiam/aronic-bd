@@ -24,7 +24,7 @@ export type CartChange = {
 
 type CartStore = {
   items: CartItem[]
-  addItem: (item: Omit<CartItem, 'quantity'>) => void
+  addItem: (item: Omit<CartItem, 'quantity'>, quantity?: number) => void
   removeItem: (productId: string, size: string, color?: string) => void
   updateQuantity: (productId: string, size: string, quantity: number, color?: string) => void
   clearCart: () => void
@@ -38,12 +38,13 @@ export const useCartStore = create<CartStore>()(
     (set, get) => ({
       items: [],
 
-      addItem: (item) => {
+      addItem: (item, quantity = 1) => {
         pixelEvent('AddToCart', {
           content_ids: [item.productId],
           content_name: item.name,
           content_type: 'product',
-          value: item.price,
+          contents: [{ id: item.productId, quantity, item_price: item.price }],
+          value: item.price * quantity,
           currency: 'BDT',
         })
 
@@ -55,12 +56,12 @@ export const useCartStore = create<CartStore>()(
           set({
             items: get().items.map((i) =>
               i.productId === item.productId && i.size === item.size && i.color === item.color
-                ? { ...i, quantity: i.quantity + 1 }
+                ? { ...i, quantity: i.quantity + quantity }
                 : i,
             ),
           })
         } else {
-          set({ items: [...get().items, { ...item, quantity: 1 }] })
+          set({ items: [...get().items, { ...item, quantity }] })
         }
       },
 

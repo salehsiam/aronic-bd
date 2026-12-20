@@ -7,6 +7,7 @@ import { AddToCartPanel } from '@/components/ui/AddToCartPanel'
 import { ProductCard } from '@/components/ui/ProductCard'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 export const dynamic = 'force-dynamic'
+import { ViewContentTracker } from '@/components/ui/ViewContentTracker'
 
 
 export async function generateMetadata({
@@ -41,6 +42,11 @@ export default async function ProductPage({
 
   return (
     <div className="min-h-screen bg-cotton">
+      <ViewContentTracker
+        id={String(product.id)}
+        name={product.name}
+        price={Number(product.salePrice ?? product.price)}
+      />
       <div className="max-w-6xl mx-auto px-6 pt-10 pb-24">
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 font-mono text-xs text-ink/40 mb-8">

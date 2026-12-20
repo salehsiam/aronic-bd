@@ -82,6 +82,13 @@ export default function CheckoutPage() {
         const latest = useCartStore.getState()
         if (latest.items.length > 0) {
           pixelEvent('InitiateCheckout', {
+            content_type: 'product',
+            content_ids: latest.items.map((i) => i.productId),
+            contents: latest.items.map((i) => ({
+              id: i.productId,
+              quantity: i.quantity,
+              item_price: i.price,
+            })),
             num_items: latest.items.reduce((sum, i) => sum + i.quantity, 0),
             value: latest.totalPrice(),
             currency: 'BDT',
@@ -188,7 +195,19 @@ export default function CheckoutPage() {
         )
       }
 
-      sessionStorage.setItem('aronic_last_order', JSON.stringify({ orderNumber, total }))
+      sessionStorage.setItem(
+        'aronic_last_order',
+        JSON.stringify({
+          orderNumber,
+          total,
+          subtotal,
+          items: items.map((i) => ({
+            productId: i.productId,
+            quantity: i.quantity,
+            price: i.price,
+          })),
+        }),
+      )
       clearCart()
       router.push(`/order-confirmation?order=${orderNumber}`)
     } catch (err: any) {

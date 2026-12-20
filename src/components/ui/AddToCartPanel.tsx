@@ -46,15 +46,17 @@ export function AddToCartPanel({ product }: { product: any }) {
     setError('')
 
     for (let i = 0; i < quantity; i++) {
-      addItem({
-        productId: product.id,
-        slug: product.slug,
-        name: product.name,
-        image: image || '',
-        price: product.salePrice || product.price,
-        size: selectedSize,
-        // color: selectedColor || undefined,
-      })
+      addItem(
+        {
+          productId: String(product.id),
+          slug: product.slug,
+          name: product.name,
+          image: image || '',
+          price: product.salePrice || product.price,
+          size: selectedSize,
+        },
+        quantity,
+      )
     }
 
     setJustAdded(true)
@@ -74,14 +76,17 @@ export function AddToCartPanel({ product }: { product: any }) {
     setError('')
 
     for (let i = 0; i < quantity; i++) {
-      addItem({
-        productId: product.id,
-        slug: product.slug,
-        name: product.name,
-        image: image || '',
-        price: product.salePrice || product.price,
-        size: selectedSize,
-      })
+      addItem(
+        {
+          productId: String(product.id),
+          slug: product.slug,
+          name: product.name,
+          image: image || '',
+          price: product.salePrice || product.price,
+          size: selectedSize,
+        },
+        quantity,
+      )
     }
 
     router.push('/checkout')
